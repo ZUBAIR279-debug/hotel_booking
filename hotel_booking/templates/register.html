@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Luxury Hotel Booking{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-20 theme-black">
+    <div class="max-w-md w-full space-y-8 p-8 glass-effect rounded-2xl shadow-2xl transform transition-all duration-500 hover:shadow-gold">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-gold mb-2 fade-in">Create Account</h2>
+            <p class="text-gray-400 fade-in" style="animation-delay: 0.2s;">Join our luxury experience</p>
+        </div>
+        
+        <form class="mt-8 space-y-6" method="POST">
+            <div class="space-y-4">
+                <div class="fade-in" style="animation-delay: 0.4s;">
+                    <label for="first_name" class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+                    <input id="first_name" name="first_name" type="text" required 
+                           class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg focus:border-gold 
+                                  focus:ring-2 focus:ring-gold focus:ring-opacity-50 transition-all duration-300 
+                                  text-white placeholder-gray-500"
+                           placeholder="Enter your first name">
+                </div>
+
+                <div class="fade-in" style="animation-delay: 0.5s;">
+                    <label for="last_name" class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+                    <input id="last_name" name="last_name" type="text" required 
+                           class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg focus:border-gold 
+                                  focus:ring-2 focus:ring-gold focus:ring-opacity-50 transition-all duration-300 
+                                  text-white placeholder-gray-500"
+                           placeholder="Enter your last name">
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.6s;">
+                    <label for="username" class="block text-sm font-medium text-gray-300 mb-2">Username</label>
+                    <input id="username" name="username" type="text" required 
+                           class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg focus:border-gold 
+                                  focus:ring-2 focus:ring-gold focus:ring-opacity-50 transition-all duration-300 
+                                  text-white placeholder-gray-500"
+                           placeholder="Choose a username">
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.7s;">
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                    <input id="email" name="email" type="email" required 
+                           class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg focus:border-gold 
+                                  focus:ring-2 focus:ring-gold focus:ring-opacity-50 transition-all duration-300 
+                                  text-white placeholder-gray-500"
+                           placeholder="Enter your email">
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.8s;">
+                    <label for="password" class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                    <input id="password" name="password" type="password" required 
+                           class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg focus:border-gold 
+                                  focus:ring-2 focus:ring-gold focus:ring-opacity-50 transition-all duration-300 
+                                  text-white placeholder-gray-500"
+                           placeholder="Create a password">
+                </div>
+            </div>
+
+            <div class="fade-in" style="animation-delay: 1s;">
+                <button type="submit" 
+                        class="w-full bg-gold text-black py-3 px-4 rounded-lg font-semibold 
+                               hover:bg-yellow-600 transform hover:scale-105 transition-all duration-300 
+                               focus:outline-none focus:ring-2 focus:ring-gold focus:ring-opacity-50">
+                    Create Account
+                </button>
+            </div>
+            
+            <div class="text-center fade-in" style="animation-delay: 1.2s;">
+                <p class="text-gray-400">
+                    Already have an account? 
+                    <a href="{{ url_for('login') }}" class="text-gold hover:text-yellow-600 transition-colors duration-300">
+                        Sign in here
+                    </a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .fade-in {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}

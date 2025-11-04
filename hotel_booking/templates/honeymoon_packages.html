@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Honeymoon Packages - Luxury Hotel Booking{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative py-20 overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center"
+        style="background-image: url('https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');">
+    </div>
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="relative z-10 container mx-auto px-6 text-center text-white">
+        <h1 class="text-5xl md:text-6xl font-bold text-gold mb-6 fade-in">Romantic Getaways</h1>
+        <p class="text-xl md:text-2xl mb-8 fade-in" style="animation-delay: 0.3s;">
+            Create unforgettable memories with our exclusive honeymoon packages
+        </p>
+        <a href="#packages" class="bg-gold text-black px-8 py-4 rounded-lg text-lg font-semibold 
+                  hover:bg-yellow-600 transition-all duration-500 transform hover:scale-105 
+                  gold-glow fade-in" style="animation-delay: 0.6s;">
+            Explore Packages
+        </a>
+    </div>
+</section>
+
+<!-- Packages Section -->
+<section id="packages" class="py-20 theme-gray">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-black mb-4 fade-in">Exclusive Honeymoon Packages</h2>
+        <p class="text-gray-600 text-center mb-12 fade-in" style="animation-delay: 0.2s;">
+            Tailored experiences for the perfect romantic escape
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Package 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-lift reveal-on-scroll">
+                <div class="h-48 bg-cover bg-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Tropical Paradise"
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Most Popular
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-black mb-2">Tropical Paradise</h3>
+                    <p class="text-gray-600 mb-4">7 nights in our luxury beachfront villa</p>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Private beach access
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Couples spa treatment
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Romantic candlelight dinner
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Sunset cruise
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div>
+                            <span class="text-2xl font-bold text-gold">$3,299</span>
+                            <span class="text-gray-500">/package</span>
+                        </div>
+                        <a href="{{ url_for('honeymoon_booking', package_type='tropical') }}" class="bg-gold text-black px-6 py-2 rounded-lg font-semibold 
+                                  hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-lift reveal-on-scroll"
+                style="animation-delay: 0.2s;">
+                <div class="h-48 bg-cover bg-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Mountain Retreat"
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-black mb-2">Mountain Retreat</h3>
+                    <p class="text-gray-600 mb-4">5 nights in our secluded mountain lodge</p>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Private hot tub
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Guided nature walks
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Fireplace suite
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Gourmet picnic basket
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div>
+                            <span class="text-2xl font-bold text-gold">$2,499</span>
+                            <span class="text-gray-500">/package</span>
+                        </div>
+                        <a href="{{ url_for('honeymoon_booking', package_type='mountain') }}" class="bg-gold text-black px-6 py-2 rounded-lg font-semibold 
+                                  hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-lift reveal-on-scroll"
+                style="animation-delay: 0.4s;">
+                <div class="h-48 bg-cover bg-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="City Romance"
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-black mb-2">Urban Romance</h3>
+                    <p class="text-gray-600 mb-4">4 nights in our premium city suite</p>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Rooftop dining experience
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Theater tickets
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Luxury car service
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-2">✓</span> Shopping concierge
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div>
+                            <span class="text-2xl font-bold text-gold">$1,899</span>
+                            <span class="text-gray-500">/package</span>
+                        </div>
+                        <a href="{{ url_for('honeymoon_booking', package_type='urban') }}" class="bg-gold text-black px-6 py-2 rounded-lg font-semibold 
+                                  hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Special Offers -->
+<section class="py-20 theme-black">
+    <div class="container mx-auto px-6">
+        <div class="glass-effect rounded-2xl p-12 text-center reveal-on-scroll">
+            <h2 class="text-4xl font-bold text-gold mb-6">Special Honeymoon Offer</h2>
+            <p class="text-xl text-gray-300 mb-8">Book any honeymoon package and receive complimentary upgrades</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🆓</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Free Room Upgrade</h3>
+                    <p class="text-gray-400">Complimentary upgrade to suite</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🍾</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Champagne Welcome</h3>
+                    <p class="text-gray-400">Premium champagne on arrival</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💝</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Romantic Surprise</h3>
+                    <p class="text-gray-400">Special romantic amenity</p>
+                </div>
+            </div>
+
+            <a href="{{ url_for('contact_romance_coordinator') }}" class="bg-gold text-black px-8 py-4 rounded-lg text-lg font-semibold 
+                      hover:bg-yellow-600 transition-all duration-500 transform hover:scale-105 gold-glow">
+                Contact Our Romance Coordinator
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .fade-in {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.getAttribute('style')?.includes('animation-delay')
+                        ? parseFloat(entry.target.style.animationDelay)
+                        : 0;
+
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, delay * 1000);
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Book Honeymoon Package - Luxury Hotel Booking{% endblock %}
+
+{% block content %}
+<!-- Booking Header -->
+<section class="py-20 theme-black">
+    <div class="container mx-auto px-6 text-center">
+        <h1 class="text-4xl font-bold text-gold mb-4">Book Your Romantic Getaway</h1>
+        <p class="text-xl text-gray-300">Complete your honeymoon package booking</p>
+    </div>
+</section>
+
+<!-- Booking Form -->
+<section class="py-20 theme-gray">
+    <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Package Details -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h2 class="text-3xl font-bold text-black mb-4">{{ package.name }}</h2>
+
+                    <div class="h-64 bg-cover bg-center rounded-lg mb-6"
+                        style="background-image: url('{{ package.image }}');">
+                    </div>
+
+                    <p class="text-gray-600 mb-6">{{ package.description }}</p>
+
+                    <div class="space-y-3 mb-6">
+                        <h3 class="text-xl font-semibold text-black mb-3">Package Includes:</h3>
+                        {% for feature in package.features %}
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-gold mr-3 text-xl">✓</span>
+                            {{ feature }}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="bg-gold bg-opacity-10 border border-gold rounded-lg p-4">
+                        <div class="text-3xl font-bold text-gold">${{ "%.2f"|format(package.price) }}</div>
+                        <p class="text-gray-600">{{ package.nights }} nights romantic experience</p>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-black mb-6">Booking Details</h3>
+
+                    <form method="POST">
+                        <div class="space-y-6">
+                            <!-- Dates -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-semibold" for="check_in">
+                                        Check-in Date
+                                    </label>
+                                    <input type="date" id="check_in" name="check_in"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-gold"
+                                        required>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-semibold" for="check_out">
+                                        Check-out Date
+                                    </label>
+                                    <input type="date" id="check_out" name="check_out"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-gold"
+                                        required>
+                                </div>
+                            </div>
+
+                            <!-- Guests -->
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-semibold" for="guests">
+                                    Number of Guests
+                                </label>
+                                <select id="guests" name="guests"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-gold">
+                                    <option value="2" selected>2 Guests (Couple)</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                </select>
+                            </div>
+
+                            <!-- Special Requests -->
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-semibold" for="special_requests">
+                                    Special Requests
+                                </label>
+                                <textarea id="special_requests" name="special_requests"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-gold"
+                                    rows="4" placeholder="Any special requests for your romantic getaway..."></textarea>
+                            </div>
+
+                            <!-- Price Summary -->
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-black mb-4">Price Summary</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Package Price:</span>
+                                        <span class="font-semibold">${{ "%.2f"|format(package.price) }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Taxes & Fees:</span>
+                                        <span class="font-semibold">Included</span>
+                                    </div>
+                                    <div class="border-t pt-2 mt-2">
+                                        <div class="flex justify-between text-lg">
+                                            <span class="font-bold text-black">Total:</span>
+                                            <span class="font-bold text-gold">${{ "%.2f"|format(package.price) }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full bg-gold text-black py-4 rounded-lg text-lg font-semibold 
+                                           hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105 
+                                           gold-glow">
+                                Confirm Honeymoon Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Set minimum dates
+    document.addEventListener('DOMContentLoaded', function () {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('check_in').min = today;
+        document.getElementById('check_out').min = today;
+
+        // Calculate nights and update price if needed
+        const checkIn = document.getElementById('check_in');
+        const checkOut = document.getElementById('check_out');
+
+        function updateDates() {
+            if (checkIn.value && checkOut.value) {
+                const checkInDate = new Date(checkIn.value);
+                const checkOutDate = new Date(checkOut.value);
+
+                if (checkOutDate <= checkInDate) {
+                    // Set check-out to check-in + package nights
+                    const newCheckOut = new Date(checkInDate);
+                    newCheckOut.setDate(newCheckOut.getDate() + {{ package.nights }});
+    checkOut.value = newCheckOut.toISOString().split('T')[0];
+                }
+            }
+        }
+
+    checkIn.addEventListener('change', updateDates);
+    });
+</script>
+{% endblock %}

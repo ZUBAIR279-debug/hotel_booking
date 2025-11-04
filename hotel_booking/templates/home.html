@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Luxury Hotel Booking{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Background Slideshow -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Slideshow -->
+    <div id="background-slideshow" class="absolute inset-0 z-0">
+        <!-- Images will be dynamically added by JavaScript -->
+    </div>
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black opacity-50 z-10"></div>
+
+    <!-- Content -->
+    <div class="relative z-20 text-center text-white px-6 fade-in">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 text-gold typewriter">
+            Experience Luxury
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 opacity-0 fade-up-in" style="animation-delay: 1s;">
+            Unforgettable stays at our premium hotel branches worldwide
+        </p>
+        <a href="{{ url_for('branches') }}" class="bg-gold text-black px-8 py-4 rounded-lg text-lg font-semibold hover:bg-yellow-600 
+                  transition-all duration-500 transform hover:scale-105 gold-glow opacity-0 fade-up-in"
+            style="animation-delay: 1.5s;">
+            Explore Our Branches
+        </a>
+    </div>
+</section>
+
+<!-- Featured Branches -->
+<section class="py-20 theme-gray">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-black mb-4 fade-in">Featured Branches</h2>
+        <p class="text-gray-600 text-center mb-12 fade-in">Discover our most luxurious locations</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for branch in branches %}
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-lift reveal-on-scroll">
+                <div class="h-64 bg-cover bg-center" style="background-image: url('{{ branch.image_url }}');">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-black mb-2">{{ branch.name }}</h3>
+                    <p class="text-gray-600 mb-4">{{ branch.city }}, {{ branch.country }}</p>
+                    <p class="text-gray-500 mb-4">{{ branch.description[:100] }}...</p>
+                    <a href="{{ url_for('branch_detail', branch_id=branch.id) }}"
+                        class="text-gold font-semibold hover:text-yellow-600 transition-colors duration-300">
+                        View Details →
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 theme-black">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="text-center reveal-on-scroll">
+                <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 
+                            hover:rotate-12 transition-transform duration-500">
+                    <span class="text-2xl">🏨</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gold mb-4">Luxury Rooms</h3>
+                <p class="text-gray-400">Elegantly designed rooms with premium amenities and stunning views.</p>
+            </div>
+
+            <div class="text-center reveal-on-scroll" style="animation-delay: 0.2s;">
+                <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 
+                            hover:rotate-12 transition-transform duration-500">
+                    <span class="text-2xl">🍽️</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gold mb-4">Fine Dining</h3>
+                <p class="text-gray-400">World-class restaurants offering exquisite culinary experiences.</p>
+            </div>
+
+            <div class="text-center reveal-on-scroll" style="animation-delay: 0.4s;">
+                <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 
+                            hover:rotate-12 transition-transform duration-500">
+                    <span class="text-2xl">🏊</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gold mb-4">Premium Amenities</h3>
+                <p class="text-gray-400">Spa, pool, fitness center and more for your ultimate comfort.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-black to-gray-900">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-gold mb-6 fade-in">Ready for an Unforgettable Stay?</h2>
+        <p class="text-xl text-gray-300 mb-8 fade-in">Book your luxury experience today</p>
+        <a href="{{ url_for('register') }}" class="bg-gold text-black px-8 py-4 rounded-lg text-lg font-semibold 
+                  hover:bg-yellow-600 transition-all duration-500 transform hover:scale-105 
+                  gold-glow inline-block">
+            Create Account
+        </a>
+    </div>
+</section>
+
+<style>
+    .typewriter {
+        overflow: hidden;
+        border-right: 3px solid #D4AF37;
+        white-space: nowrap;
+        margin: 0 auto;
+        animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+        from {
+            width: 0
+        }
+
+        to {
+            width: 100%
+        }
+    }
+
+    @keyframes blink-caret {
+
+        from,
+        to {
+            border-color: transparent
+        }
+
+        50% {
+            border-color: #D4AF37
+        }
+    }
+
+    .fade-in {
+        animation: fadeIn 1.5s ease-in forwards;
+    }
+
+    .fade-up-in {
+        animation: fadeUpIn 1.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeUpIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .slide-in-right {
+        animation: slideInRight 0.5s ease-out forwards;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* New styles for background slideshow */
+    .slide-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    /* Staircase animation for text */
+    .staircase-item {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: staircaseReveal 0.8s ease-out forwards;
+    }
+
+    @keyframes staircaseReveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    // Background Slideshow with Staircase Animation
+    document.addEventListener('DOMContentLoaded', function () {
+        // Background images array - using URLs from your app.py
+        const backgroundImages = [
+            "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
+            "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
+            "https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
+            "https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
+            "https://images.unsplash.com/photo-1540518614846-7eded1027f2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+        ];
+
+        const slideshowContainer = document.getElementById('background-slideshow');
+        let currentSlideIndex = 0;
+
+        // Create slide elements
+        function createSlides() {
+            backgroundImages.forEach((imageUrl, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide-image';
+                slide.style.backgroundImage = `url('${imageUrl}')`;
+                if (index === 0) {
+                    slide.style.opacity = 1;
+                }
+                slideshowContainer.appendChild(slide);
+            });
+        }
+
+        // Change slide function
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide-image');
+
+            // Hide current slide
+            slides[currentSlideIndex].style.opacity = 0;
+
+            // Calculate next slide
+            currentSlideIndex = (currentSlideIndex + 1) % backgroundImages.length;
+
+            // Show next slide after delay
+            setTimeout(() => {
+                slides[currentSlideIndex].style.opacity = 1;
+
+                // Trigger staircase animation for text
+                triggerStaircaseAnimation();
+            }, 1500);
+        }
+
+        // Staircase animation for text elements
+        function triggerStaircaseAnimation() {
+            const textElements = document.querySelectorAll('.typewriter, .fade-up-in');
+
+            textElements.forEach((element, index) => {
+                // Remove existing animations
+                element.style.animation = 'none';
+
+                // Re-apply animation with delay for staircase effect
+                setTimeout(() => {
+                    if (element.classList.contains('typewriter')) {
+                        element.style.animation = 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite';
+                    } else {
+                        element.style.animation = 'fadeUpIn 1.5s ease-out forwards';
+                    }
+                }, index * 300); // 300ms delay between each element
+            });
+        }
+
+        // Initialize slideshow
+        createSlides();
+
+        // Start slideshow - change slide every 6 seconds
+        setInterval(nextSlide, 6000);
+
+        // Scroll reveal animation (existing code)
+        const revealElements = document.querySelectorAll('.reveal-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeUpIn 1s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+</script>
+{% endblock %}

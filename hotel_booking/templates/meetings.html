@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block title %}Meetings & Events - Luxury Hotel Booking{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative py-20 overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center"
+        style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');">
+    </div>
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="relative z-10 container mx-auto px-6 text-center text-white">
+        <h1 class="text-5xl md:text-6xl font-bold text-gold mb-6 fade-in">Meetings & Events</h1>
+        <p class="text-xl md:text-2xl mb-8 fade-in" style="animation-delay: 0.3s;">
+            Exceptional venues for unforgettable events
+        </p>
+        <a href="#venues" class="bg-gold text-black px-8 py-4 rounded-lg text-lg font-semibold 
+                  hover:bg-yellow-600 transition-all duration-500 transform hover:scale-105 
+                  gold-glow fade-in" style="animation-delay: 0.6s;">
+            Explore Venues
+        </a>
+    </div>
+</section>
+
+<!-- Venues Section -->
+<section id="venues" class="py-20 theme-gray">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-black mb-4 fade-in">Premium Event Spaces</h2>
+        <p class="text-gray-600 text-center mb-12 fade-in" style="animation-delay: 0.2s;">
+            State-of-the-art facilities for corporate and social events
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Venue 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-lift reveal-on-scroll">
+                <div class="h-48 bg-cover bg-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Grand Ballroom"
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-black mb-2">Grand Ballroom</h3>
+                    <p class="text-gray-600 mb-4">Elegant space for large gatherings</p>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Capacity:</span>
+                            <span class="font-semibold">500 Guests</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Area:</span>
+                            <span class="font-semibold">800 m²</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Type:</span>
+                            <span class="font-semibold">Banquet & Conference</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div>
+                            <span class="text-xl font-bold text-gold">From $2,500</span>
+                            <span class="text-gray-500 text-sm">/day</span>
+                        </div>
+                        <button class="bg-gold text-black px-6 py-2 rounded-lg font-semibold 
+                                      hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                            Inquire
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venue 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-lift reveal-on-scroll"
+                style="animation-delay: 0.2s;">
+                <div class="h-48 bg-cover bg-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Executive Boardroom"
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-black mb-2">Executive Boardroom</h3>
+                    <p class="text-gray-600 mb-4">Intimate setting for important meetings</p>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Capacity:</span>
+                            <span class="font-semibold">24 Guests</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Area:</span>
+                            <span class="font-semibold">60 m²</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Type:</span>
+                            <span class="font-semibold">Board Meeting</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div>
+                            <span class="text-xl font-bold text-gold">From $800</span>
+                            <span class="text-gray-500 text-sm">/day</span>
+                        </div>
+                        <button class="bg-gold text-black px-6 py-2 rounded-lg font-semibold 
+                                      hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                            Inquire
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venue 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-lift reveal-on-scroll"
+                style="animation-delay: 0.4s;">
+                <div class="h-48 bg-cover bg-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Garden Pavilion"
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-black mb-2">Garden Pavilion</h3>
+                    <p class="text-gray-600 mb-4">Outdoor events with natural beauty</p>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Capacity:</span>
+                            <span class="font-semibold">200 Guests</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Area:</span>
+                            <span class="font-semibold">400 m²</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Type:</span>
+                            <span class="font-semibold">Outdoor Events</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div>
+                            <span class="text-xl font-bold text-gold">From $1,500</span>
+                            <span class="text-gray-500 text-sm">/day</span>
+                        </div>
+                        <button class="bg-gold text-black px-6 py-2 rounded-lg font-semibold 
+                                      hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                            Inquire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-20 theme-black">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-gold mb-12 fade-in">Comprehensive Event Services</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center reveal-on-scroll">
+                <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 
+                            hover:rotate-12 transition-transform duration-500">
+                    <span class="text-2xl">🎯</span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-4">Event Planning</h3>
+                <p class="text-gray-400">Professional event coordinators to handle every detail.</p>
+            </div>
+
+            <div class="text-center reveal-on-scroll" style="animation-delay: 0.2s;">
+                <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 
+                            hover:rotate-12 transition-transform duration-500">
+                    <span class="text-2xl">🍽️</span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-4">Catering</h3>
+                <p class="text-gray-400">Gourmet catering options for all types of events.</p>
+            </div>
+
+            <div class="text-center reveal-on-scroll" style="animation-delay: 0.4s;">
+                <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 
+                            hover:rotate-12 transition-transform duration-500">
+                    <span class="text-2xl">🎤</span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-4">AV Equipment</h3>
+                <p class="text-gray-400">State-of-the-art audio-visual and technical support.</p>
+            </div>
+
+            <div class="text-center reveal-on-scroll" style="animation-delay: 0.6s;">
+                <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 
+                            hover:rotate-12 transition-transform duration-500">
+                    <span class="text-2xl">🏨</span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-4">Accommodation</h3>
+                <p class="text-gray-400">Special room rates for event attendees.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-black to-gray-900">
+    <div class="container mx-auto px-6">
+        <div class="glass-effect rounded-2xl p-12 text-center reveal-on-scroll">
+            <h2 class="text-4xl font-bold text-gold mb-6">Plan Your Perfect Event</h2>
+            <p class="text-xl text-gray-300 mb-8">Contact our events team for personalized assistance and customized
+                proposals</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📞</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Call Us</h3>
+                    <p class="text-gray-400">+1 (555) 123-4567</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">✉️</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Email Us</h3>
+                    <p class="text-gray-400">events@luxurystays.com</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💬</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Live Chat</h3>
+                    <p class="text-gray-400">Available 24/7</p>
+                </div>
+            </div>
+
+            <button class="bg-gold text-black px-8 py-4 rounded-lg text-lg font-semibold 
+                          hover:bg-yellow-600 transition-all duration-500 transform hover:scale-105 gold-glow">
+                Request a Proposal
+            </button>
+        </div>
+    </div>
+</section>
+
+<style>
+    .fade-in {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.getAttribute('style')?.includes('animation-delay')
+                        ? parseFloat(entry.target.style.animationDelay)
+                        : 0;
+
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, delay * 1000);
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+</script>
+{% endblock %}

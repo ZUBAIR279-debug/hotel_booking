@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Book {{ room_type.name }} - Luxury Hotel Booking{% endblock %}
+
+{% block content %}
+<div class="min-h-screen py-20 theme-black">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Booking Form -->
+            <div class="reveal-on-scroll">
+                <h1 class="text-4xl font-bold text-gold mb-2">Complete Your Booking</h1>
+                <p class="text-gray-400 mb-8">Luxury awaits at {{ room_type.branch.name }}</p>
+
+                <div class="glass-effect rounded-2xl p-8 shadow-2xl">
+                    <form method="POST" class="space-y-6">
+                        <!-- Dates -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-300 mb-3 font-semibold">Check-in Date</label>
+                                <input type="date" name="check_in" required class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg 
+                                              focus:border-gold focus:ring-2 focus:ring-gold focus:ring-opacity-50 
+                                              transition-all duration-300 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-3 font-semibold">Check-out Date</label>
+                                <input type="date" name="check_out" required class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg 
+                                              focus:border-gold focus:ring-2 focus:ring-gold focus:ring-opacity-50 
+                                              transition-all duration-300 text-white">
+                            </div>
+                        </div>
+
+                        <!-- Guests -->
+                        <div>
+                            <label class="block text-gray-300 mb-3 font-semibold">Number of Guests</label>
+                            <select name="guests" required class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg 
+                                           focus:border-gold focus:ring-2 focus:ring-gold focus:ring-opacity-50 
+                                           transition-all duration-300 text-white">
+                                {% for i in range(1, room_type.capacity + 1) %}
+                                <option value="{{ i }}">{{ i }} Guest{% if i > 1 %}s{% endif %}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Special Requests -->
+                        <div>
+                            <label class="block text-gray-300 mb-3 font-semibold">Special Requests</label>
+                            <textarea name="special_requests" rows="4" class="w-full px-4 py-3 bg-black border border-gray-600 rounded-lg 
+                                             focus:border-gold focus:ring-2 focus:ring-gold focus:ring-opacity-50 
+                                             transition-all duration-300 text-white resize-none"
+                                placeholder="Any special requirements or preferences..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gold text-black py-4 px-6 rounded-lg text-lg font-bold 
+                                       hover:bg-yellow-600 transform hover:scale-105 transition-all duration-300 
+                                       gold-glow">
+                            Confirm Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Room Summary -->
+            <div class="reveal-on-scroll" style="animation-delay: 0.2s;">
+                <div class="sticky top-24">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="h-64 bg-cover bg-center"
+                            style="background-image: url('{{ room_type.image_url or 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }}');">
+                        </div>
+
+                        <div class="p-6">
+                            <h2 class="text-2xl font-bold text-black mb-2">{{ room_type.name }}</h2>
+                            <p class="text-gray-600 mb-4">{{ room_type.branch.name }}, {{ room_type.branch.city }}</p>
+
+                            <div class="space-y-3 mb-6">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Room Size</span>
+                                    <span class="text-black font-semibold">45 m²</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Max Guests</span>
+                                    <span class="text-black font-semibold">{{ room_type.capacity }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Bed Type</span>
+                                    <span class="text-black font-semibold">King Bed</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">View</span>
+                                    <span class="text-black font-semibold">Ocean/City</span>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-gray-200 pt-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">Price per night</span>
+                                    <span class="text-xl font-bold text-gold">${{
+                                        "%.2f"|format(room_type.price_per_night) }}</span>
+                                </div>
+                                <div class="flex justify-between items-center text-lg font-semibold">
+                                    <span class="text-black">Estimated Total</span>
+                                    <span class="text-gold">${{ "%.2f"|format(room_type.price_per_night * 3) }}</span>
+                                </div>
+                                <p class="text-gray-500 text-sm mt-2">* Based on 3 nights stay</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Amenities -->
+                    <div class="mt-6 glass-effect rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-gold mb-4">Room Amenities</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="flex items-center text-gray-300">
+                                <span class="text-gold mr-2">✓</span> Free WiFi
+                            </div>
+                            <div class="flex items-center text-gray-300">
+                                <span class="text-gold mr-2">✓</span> Smart TV
+                            </div>
+                            <div class="flex items-center text-gray-300">
+                                <span class="text-gold mr-2">✓</span> Mini Bar
+                            </div>
+                            <div class="flex items-center text-gray-300">
+                                <span class="text-gold mr-2">✓</span> Air Conditioning
+                            </div>
+                            <div class="flex items-center text-gray-300">
+                                <span class="text-gold mr-2">✓</span> Safe Box
+                            </div>
+                            <div class="flex items-center text-gray-300">
+                                <span class="text-gold mr-2">✓</span> Room Service
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .reveal-on-scroll {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: all 0.8s ease-out;
+    }
+
+    .reveal-on-scroll:nth-child(even) {
+        transform: translateX(50px);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.getAttribute('style')?.includes('animation-delay')
+                        ? parseFloat(entry.target.style.animationDelay)
+                        : 0;
+
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }, delay * 1000);
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Date validation
+        const checkInInput = document.querySelector('input[name="check_in"]');
+        const checkOutInput = document.querySelector('input[name="check_out"]');
+
+        const today = new Date().toISOString().split('T')[0];
+        checkInInput.min = today;
+
+        checkInInput.addEventListener('change', function () {
+            checkOutInput.min = this.value;
+        });
+    });
+</script>
+{% endblock %}
